@@ -1,0 +1,70 @@
+# Canonical Semantic Metric Registry
+# Rule: Every metric version carries an owner signature and `effective_from` date.
+# Historical weeks automatically evaluate using the formula version active during that week.
+metrics:
+  - id: "M-001"
+    slug: "completed_orders"
+    title: "Completed Fulfillment Orders"
+    owner: "vp_operations"
+    grain: "weekly"
+    versions:
+      - version: 1
+        effective_from: "2026-01-01"
+        signed_by: "vp_operations"
+        signed_at: "2026-01-05"
+        description: "Orders reaching delivered status"
+        sql: |
+          SELECT region, COUNT(*) AS value
+          FROM fact_orders
+          WHERE week_start = :week_start AND status_code = 4000
+          GROUP BY region
+          ORDER BY region
+      - version: 2
+        effective_from: "2026-11-01"
+        signed_by: "vp_operations"
+        signed_at: "2026-11-01"
+        description: "Orders reaching delivered status excluding internal test accounts"
+        sql: |
+          SELECT region, COUNT(*) AS value
+          FROM fact_orders
+          WHERE week_start = :week_start AND status_code = 4000 AND is_test_account = 0
+          GROUP BY region
+          ORDER BY region
+
+  - id: "M-002"
+    slug: "on_time_sla_pct"
+    title: "On-Time SLA Completion (%)"
+    owner: "logistics_lead"
+    grain: "weekly"
+    versions:
+      - version: 1
+        effective_from: "2026-01-01"
+        signed_by: "logistics_lead"
+        signed_at: "2026-01-05"
+        description: "Percentage of started non-test orders delivered within promised SLA minutes"
+        sql: |
+          SELECT
+            region,
+            ROUND(100.0 * SUM(CASE WHEN status_code = 4000 AND actual_minutes <= promised_minutes THEN 1 ELSE 0 END) / COUNT(*), 2) AS value
+          FROM fact_orders
+          WHERE week_start = :week_start AND is_test_account = 0
+          GROUP BY region
+          ORDER BY region
+
+  - id: "M-003"
+    slug: "net_revenue_minor"
+    title: "Net Delivered Revenue (Minor Units)"
+    owner: "finance_lead"
+    grain: "weekly"
+    versions:
+      - version: 1
+        effective_from: "2026-01-01"
+        signed_by: "finance_lead"
+        signed_at: "2026-01-05"
+        description: "Sum of net order value in integer minor units (cents/paise) for delivered non-test orders"
+        sql: |
+          SELECT region, SUM(amount_minor) AS value
+          FROM fact_orders
+          WHERE week_start = :week_start AND status_code = 4000 AND is_test_account = 0
+          GROUP BY region
+          ORDER BY region

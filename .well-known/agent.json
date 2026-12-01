@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "name": "ai-analyst-public",
+  "title": "AI Analyst \u2014 Governed Warehouse Data Analyst & SQL AST Firewall",
+  "description": "Slack-Native Warehouse AI Data Analyst (Snowflake, BigQuery, Postgres): YAML semantic metric catalog, read-only SQL guardrails, and verified query receipts.",
+  "license": "MIT",
+  "url": "https://mohan-n-swamy.github.io/repos/ai-analyst-public/",
+  "repository": "https://github.com/mohan-n-swamy/ai-analyst-public",
+  "documentationUrl": "https://mohan-n-swamy.github.io/repos/ai-analyst-public/llms-full.txt",
+  "llmsTxtUrl": "https://mohan-n-swamy.github.io/repos/ai-analyst-public/llms.txt",
+  "aiManifestUrl": "https://mohan-n-swamy.github.io/repos/ai-analyst-public/ai-manifest.json",
+  "capabilities": [
+    "Owner-signed, effective-dated Semantic Metric Catalog (`analyst/catalog.py`, `catalog/metrics.example.yaml`) resolving historical weeks accurately.",
+    "`sqlglot` Read-Only SQL AST Firewall (`analyst/firewall.py`) blocking multi-statement queries, 13+ write/DDL AST node types, and unbounded `SELECT` scans.",
+    "Zero-configuration seeded `SQLiteDemoWarehouse` (`analyst/warehouse.py`) so `wbr` and `check-sql` run in `<0.2s` right after clone.",
+    "Weekly Operational Review Markdown & JSON compiler (`analyst/report.py`) stamping `(metric_id, formula_version, signed_by, sql_sha256)` on every section."
+  ],
+  "keywords": [
+    "text-to-sql",
+    "ai-analyst",
+    "slack-bot",
+    "snowflake",
+    "bigquery",
+    "postgresql",
+    "semantic-layer",
+    "business-intelligence",
+    "data-analytics",
+    "python"
+  ]
+}

@@ -1,0 +1,15 @@
+[project]
+name = "ai-analyst-public"
+version = "1.0.0"
+description = "Warehouse AI Data Analyst with Signed Effective-Dated Semantic Metrics, sqlglot Read-Only AST Firewall, and Query Receipts"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0",
+    "sqlglot>=25.0",
+]
+
+[project.optional-dependencies]
+snowflake = ["snowflake-connector-python>=3.10"]
+duckdb = ["duckdb>=1.1"]
+slack = ["slack-bolt>=1.20"]
+dev = ["pytest>=8.0"]
