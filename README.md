@@ -17,17 +17,17 @@ Pointing an LLM directly at 200 raw warehouse tables produces plausible-looking 
 - Zero-configuration seeded `SQLiteDemoWarehouse` (`analyst/warehouse.py`) so `wbr` and `check-sql` run in `<0.2s` right after clone.
 - Weekly Operational Review Markdown & JSON compiler (`analyst/report.py`) stamping `(metric_id, formula_version, signed_by, sql_sha256)` on every section.
 
-## Quickstart (Under 5 Minutes)
+## Quickstart
 
 ```bash
-git clone https://github.com/mohan-n-swamy/ai-analyst-public.git
-cd ai-analyst-public
-cp .env.example .env
-python3 bin/analyst-cli.py wbr --week 2026-10-19   # evaluates using historical v1 formula
-python3 bin/analyst-cli.py wbr --week 2026-11-16   # evaluates using post-cutover v2 formula
-python3 bin/analyst-cli.py check-sql "SELECT region, COUNT(*) FROM fact_orders GROUP BY 1"
-pytest -q tests/                                   # run all 10 cutover & SQL AST firewall tests
+git clone https://github.com/mohan-n-swamy/ai-analyst-public.git && cd ai-analyst-public && make start
 ```
+
+When it works, you see Weekly Operational Review output for `2026-10-19` (v1) and `2026-11-16` (v2), a validated `check-sql` query with an injected `LIMIT`, and `10 passed` from `pytest`.
+
+Prerequisites: Python 3.11+ (with `venv` and `pip`), `make`.
+
+Next: copy `catalog/metrics.example.yaml` to `catalog/metrics.yaml` to define your own metrics, or set `WAREHOUSE_BACKEND` in `.env` to point at DuckDB, PostgreSQL, or Snowflake.
 
 ## Configure for Your Organization
 
