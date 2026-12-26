@@ -1,5 +1,7 @@
 # AI Analyst — Governed Warehouse Data Analyst & SQL AST Firewall
 
+[![Start](https://github.com/mohan-n-swamy/ai-analyst-public/actions/workflows/start.yml/badge.svg)](https://github.com/mohan-n-swamy/ai-analyst-public/actions/workflows/start.yml)
+
 A Slack-ready and CLI data analyst engine combining an owner-signed, effective-dated YAML semantic metric registry (`old weeks keep their formula`), a `sqlglot` read-only SQL AST firewall, SHA-256 query receipts, and a zero-config seeded demo warehouse alongside Snowflake, DuckDB, and PostgreSQL support.
 
 ![AI Analyst — Governed Warehouse Data Analyst & SQL AST Firewall Overview](docs/screens/overview.png)
